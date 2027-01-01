@@ -1,0 +1,162 @@
+[
+    {
+        "title": "Early Silent Film",
+        "description": "Low frame rate (16–18 fps giving jerky, sped-up movement), black-and-white or monochromatic sepia/blue tinting, heavy film grain, edge vignetting, title/dialogue cards, and theatrical makeup."
+    },
+    {
+        "title": "German Expressionism",
+        "description": "High-contrast black and white, extreme geometric distortions, jagged sets, and long, unnatural shadows painted directly onto walls and floors."
+    },
+    {
+        "title": "Classic Film Noir",
+        "description": "Chiaroscuro lighting with hard cuts between light and pitch-black shadows, Venetian blind light slashes, cigarette smoke haze, and moody urban black-and-white cinematography."
+    },
+    {
+        "title": "Three-Strip Technicolor",
+        "description": "Hyper-saturated, vibrant primary colors, glowing skin tones, and rich contrast characteristic of mid-20th-century cinema."
+    },
+    {
+        "title": "Vintage Home Video (Super 8 & 16mm)",
+        "description": "Heavy warm grain, light leaks, chromatic aberration, visible frame jitter, and nostalgic, warm color casts."
+    },
+    {
+        "title": "VHS / Analog Glitch",
+        "description": "Low-resolution 4:3 aspect ratio, tracking lines, scan lines, horizontal color bleed, magnetic tape distortion, and retro digital timestamps."
+    },
+    {
+        "title": "Grindhouse / Exploitation Film",
+        "description": "Intentional film damage including missing frames, sudden reel jumps, heavy dirt, scratches, audio pops, and aggressive crash zooms."
+    },
+    {
+        "title": "Muppet / Felt & Foam Puppetry",
+        "description": "Soft fleece or foam construction with hinged mouths, rod-controlled arms, expressive eye placement, and bouncy physical comedic timing."
+    },
+    {
+        "title": "Marionettes (String Puppets)",
+        "description": "Carved wood or plaster figures suspended by fine strings, featuring distinct, slightly weightless, dangling limb physics and visible joints."
+    },
+    {
+        "title": "Animatronics & Creature Suits",
+        "description": "Physical, mechanical prosthetics, silicone skins, and cable-driven facial mechanisms combined with human performers inside suits."
+    },
+    {
+        "title": "Shadow Puppetry",
+        "description": "Flat, perforated, intricately cut silhouettes back-lit against a translucent cloth screen, manipulated via thin rods."
+    },
+    {
+        "title": "Bunraku Puppetry",
+        "description": "Large, highly articulated wooden figures operated openly by visible puppeteers dressed in black, creating complex and fluid lifelike motions."
+    },
+    {
+        "title": "Low-Fi / Object Puppetry",
+        "description": "Everyday objects, sock puppets, or googly eyes attached to household items, animated via visibly human hands with an unpolished, comedic aesthetic."
+    },
+    {
+        "title": "Ventriloquist Dummy",
+        "description": "Hard-sculpted wooden or fiberglass figures with distinct mechanical jaw slits, rolling mechanical eyes, and a rigid, uncanny posture."
+    },
+    {
+        "title": "Claymation",
+        "description": "Stop-motion using plasticine clay figures with visible thumbprints, malleable movement, and tactile surface imperfections."
+    },
+    {
+        "title": "Cardboard Cutout / Diorama",
+        "description": "Layered corrugated cardboard, exposed box edges, raw craft textures, and folded physical planes arranged like a theater stage."
+    },
+    {
+        "title": "Papercraft & Origami Stop-Motion",
+        "description": "Intricately folded, embossed, or laser-cut paper creating crisp geometric structures, shadows, and architectural layered worlds."
+    },
+    {
+        "title": "Felted Wool / Needle-Felt Stop-Motion",
+        "description": "Soft, fuzzy wool fiber characters featuring soft lighting and a microscopic surface 'fuzz' that gently shifts from frame to frame."
+    },
+    {
+        "title": "Toy-Motion & Brickfilm",
+        "description": "Stop-motion animation using real-world toys, plastic action figures, or LEGO bricks bound by rigid, physical movement constraints."
+    },
+    {
+        "title": "Pixilation",
+        "description": "Stop-motion technique using real human actors photographed frame-by-frame, allowing humans to slide along the ground, disappear, or move like cartoon characters."
+    },
+    {
+        "title": "Sand / Paint-on-Glass Animation",
+        "description": "Manipulating sand or wet oil paint across a back-lit glass pane, resulting in fluid, constantly shifting, dreamlike transitions."
+    },
+    {
+        "title": "1930s Rubber Hose Animation",
+        "description": "Early 2D animation style with jointless limbs that bend like rubber tubes, pie-cut eyes, surreal transformations, and rhythmic bouncing to music."
+    },
+    {
+        "title": "Traditional Cel Hand-Drawn Animation",
+        "description": "Classic Disney-style 2D animation featuring fluid 24-fps character acting, clean ink-and-paint line work, and rich hand-painted backgrounds."
+    },
+    {
+        "title": "Childlike / Crayon / Scribble Art",
+        "description": "Naive, loose drawings using wax crayon, chalk, or colored pencil textures, where lines intentionally vibrate or 'boil' from frame to frame."
+    },
+    {
+        "title": "Cutout Collage Animation",
+        "description": "Photographic cutouts combined with vintage Victorian engravings, animated flatly with absurd, hinged limb mechanics."
+    },
+    {
+        "title": "Flat Vector Motion Graphics",
+        "description": "Clean digital vector lines, geometric shapes, bold solid color palettes, and mathematically smooth computer tweening."
+    },
+    {
+        "title": "Retro 80s/90s Cel Anime",
+        "description": "Sharp hand-drawn lines, airbrushed cell shading, dynamic speed lines, dramatic lighting, and mechanical/sci-fi detail."
+    },
+    {
+        "title": "Watercolor Anime Aesthetic",
+        "description": "Soft, lush painterly environments, delicate hand-painted watercolor backgrounds, and gentle, humanistic character animation."
+    },
+    {
+        "title": "Rotoscoping",
+        "description": "Live-action footage traced frame by frame into line art or paint, producing realistic human movement paired with a surreal, fluid visual skin."
+    },
+    {
+        "title": "Photorealistic CGI",
+        "description": "High-end 3D graphics designed to be indistinguishable from reality, using ray-traced lighting, subsurface skin scattering, and micro-surface imperfections."
+    },
+    {
+        "title": "Stylized 3D (Feature Film)",
+        "description": "Exaggerated character anatomy, appealing rounded shapes, bouncy squash-and-stretch physics, and vibrant, cinematic 3D lighting."
+    },
+    {
+        "title": "Hybrid 2.5D (Spider-Verse Style)",
+        "description": "3D models rendered with hand-drawn 2D linework, comic book halftone dot patterns, crosshatch shading, and mixed framerates with no motion blur."
+    },
+    {
+        "title": "Low-Poly / Retro 3D (PS1 Style)",
+        "description": "Visible polygon geometry, low-resolution pixelated textures, affine texture warping, and zero edge anti-aliasing."
+    },
+    {
+        "title": "Cel-Shaded / Toon-Shaded 3D",
+        "description": "3D geometry rendered with flat color zones and bold black ink outlines to make the models look like a 2D comic or illustration."
+    },
+    {
+        "title": "Voxel Art",
+        "description": "Aesthetic built entirely out of 3D cubic pixels, creating blocky environments and characters with modern volumetric lighting."
+    },
+    {
+        "title": "Digital Stop-Motion (Toy Shaders)",
+        "description": "3D computer animation programmed to mimic physical stop-motion by disabling motion blur, dropping framerates, and adding plastic seam lines and fingerprints."
+    },
+    {
+        "title": "Mixed Media Mashup",
+        "description": "Layering multiple incompatible mediums simultaneously, such as dropping 2D crayon doodles and flat paper cutouts directly onto real live-action video."
+    },
+    {
+        "title": "Direct-on-Film / Scratch Animation",
+        "description": "Abstract, pulsing visuals made by physically etching, painting, scratching, or bleaching directly onto strips of physical celluloid film."
+    },
+    {
+        "title": "Thermal / Scientific Vision",
+        "description": "Visuals emulating heat maps, infrared cameras, oscilloscope waveforms, night vision phosphor green, or wireframe blueprints."
+    },
+    {
+        "title": "Datamoshing / Glitch Art",
+        "description": "The deliberate corruption and manipulation of video compression data, causing pixel clusters from one shot to smear directly into the next."
+    }
+]

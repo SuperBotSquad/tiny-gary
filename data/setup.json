@@ -1,0 +1,28 @@
+{
+  "_about": "What this agent needs before it can work. Read by the setup_check skill at the start of a session.",
+  "programs": [
+    {"name": "Python", "run": ["python", "--version"], "min": "3.12", "hint": "install Python 3.12 or newer"},
+    {"name": "FFmpeg", "run": ["ffmpeg", "-version"], "hint": "install FFmpeg (with librubberband for Voice Forge) and put it on PATH"},
+    {"name": "Node.js", "run": ["node", "--version"], "min": "22", "hint": "install Node.js 22 or newer (for SNN Studio)"}
+  ],
+  "packages": [
+    {"name": "httpx", "import": "httpx", "hint": "pip install -r requirements.txt"}
+  ],
+  "configs": [
+    {"name": "comfyui.json", "fields": ["base_url"], "hint": "put your ComfyUI address in config/comfyui.json"},
+    {"name": "snn-studio.json", "fields": ["base_url"], "hint": "put the SNN Studio address in config/snn-studio.json"},
+    {"name": "tiny-gary-passphrase.txt", "warn_if_equals": "change-this-phrase", "hint": "put a phrase of your own in config/tiny-gary-passphrase.txt"},
+    {"name": "voice-forge.json", "fields": ["base_url"], "required": false, "hint": "optional: the default address is used"},
+    {"name": "gemini.json", "fields": ["api_key"], "required": false, "hint": "optional: a Gemini key for vision-model clip QA"},
+    {"name": "elevenlabs.json", "fields": ["api_key"], "required": false, "hint": "optional: an ElevenLabs key for stock voices"}
+  ],
+  "files": [
+    {"path": "data/profile.md", "hint": "say \"get started\" and the agent will ask a few questions and write it"}
+  ],
+  "services": [
+    {"name": "ComfyUI", "config": "comfyui.json", "field": "base_url", "path": "/system_stats", "hint": "start ComfyUI"},
+    {"name": "SNN Studio", "config": "snn-studio.json", "field": "base_url", "default_url": "http://127.0.0.1:3100", "path": "/", "required": false, "hint": "ask the agent to start it (local_apps skill)"},
+    {"name": "Voice Forge", "config": "voice-forge.json", "field": "base_url", "default_url": "http://127.0.0.1:3200", "path": "/api/health", "required": false, "hint": "ask the agent to start it when you need it"}
+  ],
+  "workflows": ["get-started", "make-a-video", "show-off", "model-competition", "voice-selection", "training-mode", "trash-cleanup"]
+}

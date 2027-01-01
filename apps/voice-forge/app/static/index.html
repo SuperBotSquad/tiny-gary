@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Forge — Deterministic Voice DSP Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='16'%3EVF%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">VF</div>
+      <div>
+        <h1 class="brand-title">Voice Forge</h1>
+        <p class="brand-subtitle">Deterministic Non-AI Voice DSP · 100% UI &amp; REST API Parity</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="healthBadge" class="status-pill status-checking">Checking engine...</span>
+      <a href="/docs" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">REST API Docs (/docs)</a>
+      <a href="/openapi.json" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">OpenAPI JSON</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: Audio Files & Render History -->
+    <aside class="panel panel-left">
+      <section class="card">
+        <div class="card-header">
+          <h2>1. Audio Files</h2>
+        </div>
+        <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Upload audio file">
+          <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a" hidden />
+          <p class="dropzone-title">Drop an audio file here</p>
+          <p class="dropzone-hint">WAV, MP3, FLAC, OGG, or M4A (file-in, file-out)</p>
+          <button id="browseBtn" type="button" class="btn btn-primary btn-sm">Choose File</button>
+        </div>
+        <div id="uploadStatus" class="inline-note" hidden></div>
+
+        <div class="list-header">
+          <span>Uploaded Clips</span>
+          <span id="clipCount" class="count-badge">0</span>
+        </div>
+        <div id="clipList" class="item-list">
+          <p class="empty-state">No audio files uploaded yet.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Render History</h2>
+          <span id="renderCount" class="count-badge">0</span>
+        </div>
+        <div id="renderHistoryList" class="item-list item-list-compact">
+          <p class="empty-state">Select a clip to view its deterministic renders.</p>
+        </div>
+      </section>
+    </aside>
+
+    <!-- CENTER: Waveform A/B Audition Stage & Presets -->
+    <section class="panel panel-center">
+      <section class="card stage-card">
+        <div class="stage-header">
+          <div>
+            <h2 id="activeClipTitle" class="stage-title">No clip selected</h2>
+            <p id="activeClipMeta" class="stage-meta">Upload or select an audio file on the left to begin shaping.</p>
+          </div>
+          <div class="stage-badges">
+            <span id="activePresetBadge" class="tag-pill">Neutral / Custom</span>
+            <span id="renderStatusBadge" class="status-pill status-idle">Ready</span>
+          </div>
+        </div>
+
+        <div class="waveform-box">
+          <div class="waveform-legend">
+            <span class="legend-item"><span class="swatch swatch-a"></span>A · Original</span>
+            <span class="legend-item"><span class="swatch swatch-b"></span>B · Altered</span>
+            <span id="timeReadout" class="time-readout">0:00.0 / 0:00.0</span>
+          </div>
+          <canvas id="waveformCanvas" width="900" height="170" aria-label="Waveform display"></canvas>
+        </div>
+
+        <div class="transport-bar">
+          <div class="transport-left">
+            <button id="playPauseBtn" type="button" class="btn btn-primary" disabled>Play</button>
+            <button id="stopBtn" type="button" class="btn btn-secondary" disabled>Stop</button>
+
+            <div class="ab-toggle" role="group" aria-label="A/B Audition Switcher">
+              <button id="abBtnA" type="button" class="ab-btn" data-channel="A" disabled>A · Original</button>
+              <button id="abBtnB" type="button" class="ab-btn active" data-channel="B" disabled>B · Altered</button>
+            </div>
+          </div>
+
+          <div class="transport-right">
+            <a id="downloadRawBtn" class="btn btn-secondary btn-sm disabled-link" href="#" aria-disabled="true">Raw WAV</a>
+            <a id="downloadWavBtn" class="btn btn-success disabled-link" href="#" aria-disabled="true">Download Lossless WAV</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card presets-card">
+        <div class="card-header">
+          <div>
+            <h2>2. Voice Presets</h2>
+            <p class="card-sub">Click any preset to audition and load its parameters into the DSP console.</p>
+          </div>
+          <div class="preset-toolbar">
+            <button id="resetNeutralBtn" type="button" class="btn btn-secondary btn-sm">Reset Neutral</button>
+            <button id="duplicatePresetBtn" type="button" class="btn btn-secondary btn-sm" disabled>Duplicate</button>
+            <button id="saveNewPresetBtn" type="button" class="btn btn-primary btn-sm">Save as New Preset</button>
+          </div>
+        </div>
+
+        <div class="preset-tabs" role="tablist" aria-label="Preset Categories">
+          <button type="button" class="tab-btn active" data-category="all">All</button>
+          <button type="button" class="tab-btn" data-category="natural">Natural Character</button>
+          <button type="button" class="tab-btn" data-category="media">Media &amp; Broadcast</button>
+          <button type="button" class="tab-btn" data-category="scifi">Creatures &amp; Sci-Fi</button>
+          <button type="button" class="tab-btn" data-category="custom">Custom</button>
+        </div>
+
+        <div id="customPresetBar" class="custom-preset-bar" hidden>
+          <span id="customPresetLabel" class="custom-preset-label"></span>
+          <div class="custom-preset-actions">
+            <button id="updatePresetBtn" type="button" class="btn btn-secondary btn-sm">Save Changes to Preset</button>
+            <button id="renamePresetBtn" type="button" class="btn btn-secondary btn-sm">Rename / Edit</button>
+            <button id="deletePresetBtn" type="button" class="btn btn-danger btn-sm">Delete Preset</button>
+          </div>
+        </div>
+
+        <div id="presetGrid" class="preset-grid"></div>
+      </section>
+    </section>
+
+    <!-- RIGHT: DSP Parameter Console -->
+    <aside class="panel panel-right">
+      <section class="card dsp-card">
+        <div class="card-header">
+          <div>
+            <h2>3. DSP Console</h2>
+            <p class="card-sub">All controls match the REST API <code>DspParams</code> schema 1:1.</p>
+          </div>
+          <button id="applyDspBtn" type="button" class="btn btn-primary btn-sm" disabled>Render Now</button>
+        </div>
+
+        <div class="dsp-sections">
+          <!-- 1. Pitch & Speed -->
+          <details class="dsp-group" open>
+            <summary>Pitch &amp; Speed</summary>
+            <div class="control-stack">
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_pitch_semitones">Pitch Shift</label>
+                  <span id="val_pitch_semitones" class="val-badge">0.0 st</span>
+                </div>
+                <input id="param_pitch_semitones" data-param="pitch_semitones" type="range" min="-24" max="24" step="0.1" value="0" />
+              </div>
+
+              <div class="toggle-row">
+                <label for="param_formant_preserve">Preserve Natural Formants</label>
+                <input id="param_formant_preserve" data-param="formant_preserve" type="checkbox" checked />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_formant_shift_semitones">Vocal Tract / Formant Shift</label>
+                  <span id="val_formant_shift_semitones" class="val-badge">0.0 st</span>
+                </div>
+                <input id="param_formant_shift_semitones" data-param="formant_shift_semitones" type="range" min="-12" max="12" step="0.1" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_speed">Speed / Tempo Scale</label>
+                  <span id="val_speed" class="val-badge">1.00x</span>
+                </div>
+                <input id="param_speed" data-param="speed" type="range" min="0.25" max="3.0" step="0.01" value="1.0" />
+              </div>
+
+              <div class="toggle-row">
+                <label for="param_tape_link">Linked Tape Speed (Pitch + Speed)</label>
+                <input id="param_tape_link" data-param="tape_link" type="checkbox" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 2. Tone & Resonance -->
+          <details class="dsp-group" open>
+            <summary>Tone &amp; Resonance Shaping</summary>
+            <div class="control-stack">
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_eq_low_db">Low Warmth (160 Hz)</label>
+                  <span id="val_eq_low_db" class="val-badge">0.0 dB</span>
+                </div>
+                <input id="param_eq_low_db" data-param="eq_low_db" type="range" min="-18" max="18" step="0.5" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_eq_mid_db">Mid Presence (1.4 kHz)</label>
+                  <span id="val_eq_mid_db" class="val-badge">0.0 dB</span>
+                </div>
+                <input id="param_eq_mid_db" data-param="eq_mid_db" type="range" min="-18" max="18" step="0.5" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_eq_high_db">High Air (6.5 kHz)</label>
+                  <span id="val_eq_high_db" class="val-badge">0.0 dB</span>
+                </div>
+                <input id="param_eq_high_db" data-param="eq_high_db" type="range" min="-18" max="18" step="0.5" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_waver_depth">Vocal Waver / Tremble</label>
+                  <span id="val_waver_depth" class="val-badge">0%</span>
+                </div>
+                <input id="param_waver_depth" data-param="waver_depth" type="range" min="0" max="1" step="0.01" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_waver_rate_hz">Waver Rate</label>
+                  <span id="val_waver_rate_hz" class="val-badge">5.5 Hz</span>
+                </div>
+                <input id="param_waver_rate_hz" data-param="waver_rate_hz" type="range" min="1" max="12" step="0.1" value="5.5" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 3. Vocal Modulation -->
+          <details class="dsp-group">
+            <summary>Vocal Modulation (Ring / AM)</summary>
+            <div class="control-stack">
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_ring_mod_hz">Ring Mod Frequency</label>
+                  <span id="val_ring_mod_hz" class="val-badge">0 Hz</span>
+                </div>
+                <input id="param_ring_mod_hz" data-param="ring_mod_hz" type="range" min="0" max="400" step="1" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_ring_mod_mix">Ring Mod Mix</label>
+                  <span id="val_ring_mod_mix" class="val-badge">0%</span>
+                </div>
+                <input id="param_ring_mod_mix" data-param="ring_mod_mix" type="range" min="0" max="1" step="0.01" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_am_rate_hz">Amplitude Mod Rate</label>
+                  <span id="val_am_rate_hz" class="val-badge">0 Hz</span>
+                </div>
+                <input id="param_am_rate_hz" data-param="am_rate_hz" type="range" min="0" max="120" step="1" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_am_depth">Amplitude Mod Depth</label>
+                  <span id="val_am_depth" class="val-badge">0%</span>
+                </div>
+                <input id="param_am_depth" data-param="am_depth" type="range" min="0" max="1" step="0.01" value="0" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 4. Color & Saturation -->
+          <details class="dsp-group">
+            <summary>Color, Filter &amp; Saturation</summary>
+            <div class="control-stack">
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_bandpass_low_hz">High-Pass Cutoff</label>
+                  <span id="val_bandpass_low_hz" class="val-badge">20 Hz</span>
+                </div>
+                <input id="param_bandpass_low_hz" data-param="bandpass_low_hz" type="range" min="20" max="2000" step="10" value="20" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_bandpass_high_hz">Low-Pass Cutoff</label>
+                  <span id="val_bandpass_high_hz" class="val-badge">20000 Hz</span>
+                </div>
+                <input id="param_bandpass_high_hz" data-param="bandpass_high_hz" type="range" min="1000" max="20000" step="100" value="20000" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_drive">Drive / Overdrive</label>
+                  <span id="val_drive" class="val-badge">0%</span>
+                </div>
+                <input id="param_drive" data-param="drive" type="range" min="0" max="1" step="0.01" value="0" />
+              </div>
+
+              <div class="select-row">
+                <label for="param_distortion_mode">Saturation Curve</label>
+                <select id="param_distortion_mode" data-param="distortion_mode">
+                  <option value="warm">Warm (Tube)</option>
+                  <option value="grit">Grit (Radio / Diode)</option>
+                  <option value="harsh">Harsh (Hard Clip)</option>
+                </select>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_bitcrush_bits">Bit Depth (16 = Off)</label>
+                  <span id="val_bitcrush_bits" class="val-badge">16 bit</span>
+                </div>
+                <input id="param_bitcrush_bits" data-param="bitcrush_bits" type="range" min="4" max="16" step="1" value="16" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 5. Acoustic Environment -->
+          <details class="dsp-group">
+            <summary>Acoustic Environment (Reverb &amp; Delay)</summary>
+            <div class="control-stack">
+              <div class="select-row">
+                <label for="param_reverb_space">Room Space</label>
+                <select id="param_reverb_space" data-param="reverb_space">
+                  <option value="none">None (Dry)</option>
+                  <option value="small_room">Small Room</option>
+                  <option value="cathedral">Cathedral</option>
+                  <option value="canyon">Canyon</option>
+                </select>
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_reverb_mix">Reverb Mix</label>
+                  <span id="val_reverb_mix" class="val-badge">0%</span>
+                </div>
+                <input id="param_reverb_mix" data-param="reverb_mix" type="range" min="0" max="1" step="0.01" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_reverb_decay">Reverb Decay</label>
+                  <span id="val_reverb_decay" class="val-badge">1.5 s</span>
+                </div>
+                <input id="param_reverb_decay" data-param="reverb_decay" type="range" min="0.1" max="6.0" step="0.1" value="1.5" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_shimmer">Octave Shimmer</label>
+                  <span id="val_shimmer" class="val-badge">0%</span>
+                </div>
+                <input id="param_shimmer" data-param="shimmer" type="range" min="0" max="1" step="0.01" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_delay_ms">Delay / Slapback Time</label>
+                  <span id="val_delay_ms" class="val-badge">0 ms</span>
+                </div>
+                <input id="param_delay_ms" data-param="delay_ms" type="range" min="0" max="1000" step="5" value="0" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_delay_feedback">Delay Feedback</label>
+                  <span id="val_delay_feedback" class="val-badge">25%</span>
+                </div>
+                <input id="param_delay_feedback" data-param="delay_feedback" type="range" min="0" max="0.85" step="0.01" value="0.25" />
+              </div>
+
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_delay_mix">Delay Mix</label>
+                  <span id="val_delay_mix" class="val-badge">0%</span>
+                </div>
+                <input id="param_delay_mix" data-param="delay_mix" type="range" min="0" max="1" step="0.01" value="0" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 6. Master Output -->
+          <details class="dsp-group" open>
+            <summary>Master Output</summary>
+            <div class="control-stack">
+              <div class="slider-row">
+                <div class="slider-label">
+                  <label for="param_output_gain_db">Output Trim</label>
+                  <span id="val_output_gain_db" class="val-badge">0.0 dB</span>
+                </div>
+                <input id="param_output_gain_db" data-param="output_gain_db" type="range" min="-24" max="12" step="0.5" value="0" />
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Modal for Creating / Editing Custom Preset -->
+  <dialog id="presetModal" class="modal">
+    <form id="presetForm" method="dialog" class="modal-card">
+      <h3 id="presetModalTitle">Save Custom Preset</h3>
+      <div class="field">
+        <label for="presetNameInput">Preset Name</label>
+        <input id="presetNameInput" type="text" required maxlength="80" placeholder="e.g., Warm Trailer Narrator" />
+      </div>
+      <div class="field">
+        <label for="presetDescInput">Description</label>
+        <input id="presetDescInput" type="text" maxlength="300" placeholder="Optional vocal notes..." />
+      </div>
+      <p id="presetFormError" class="form-error" hidden></p>
+      <div class="modal-actions">
+        <button id="presetModalCancel" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="presetModalSubmit" type="submit" class="btn btn-primary">Save Preset</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

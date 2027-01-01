@@ -1,0 +1,62 @@
+{
+  "name": "minimax_h3_image_7ref",
+  "description": "MiniMax-H3-Image with 7 reference slots: image1..image7 are <Picture 1>..<Picture 7> in the prompt",
+  "overrides": {
+    "prompt": [
+      "4",
+      "prompt"
+    ],
+    "seed": [
+      "6",
+      "seed"
+    ],
+    "steps": [
+      "6",
+      "steps"
+    ],
+    "cfg": [
+      "6",
+      "cfg"
+    ],
+    "width": [
+      "4",
+      "width"
+    ],
+    "height": [
+      "4",
+      "height"
+    ],
+    "filename_prefix": [
+      "8",
+      "filename_prefix"
+    ],
+    "image1": [
+      "11",
+      "image"
+    ],
+    "image2": [
+      "12",
+      "image"
+    ],
+    "image3": [
+      "13",
+      "image"
+    ],
+    "image4": [
+      "14",
+      "image"
+    ],
+    "image5": [
+      "15",
+      "image"
+    ],
+    "image6": [
+      "16",
+      "image"
+    ],
+    "image7": [
+      "17",
+      "image"
+    ]
+  }
+}

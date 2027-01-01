@@ -1,0 +1,47 @@
+{
+  "name": "minimax_h3_ref2va_3img",
+  "description": "MiniMax H3 Ref2Video: start image + 2 extra reference image(s), no voice reference",
+  "notes": "Start image is <Picture 1>. Extra reference images (ref2, ref3) are <Picture 2>, <Picture 3>: use them for the character / prop reference files so identity holds while the shot moves. Same graph as minimax_h3_ref2va with extra ref_image slots.",
+  "overrides": {
+    "prompt": [
+      "138",
+      "value"
+    ],
+    "duration": [
+      "132",
+      "value"
+    ],
+    "seed": [
+      "129",
+      "noise_seed"
+    ],
+    "steps": [
+      "124",
+      "steps"
+    ],
+    "start_image": [
+      "137",
+      "image"
+    ],
+    "aspect_ratio": [
+      "115",
+      "aspect_ratio"
+    ],
+    "megapixels": [
+      "115",
+      "megapixels"
+    ],
+    "filename_prefix": [
+      "92",
+      "filename_prefix"
+    ],
+    "ref2": [
+      "150",
+      "image"
+    ],
+    "ref3": [
+      "151",
+      "image"
+    ]
+  }
+}

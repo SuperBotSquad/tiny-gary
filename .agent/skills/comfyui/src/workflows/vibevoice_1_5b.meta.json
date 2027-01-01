@@ -1,0 +1,35 @@
+{
+  "name": "vibevoice_1_5b",
+  "description": "VibeVoice 1.5B: speak a text in the voice of one reference recording (voice1)",
+  "notes": "The model is fixed to VibeVoice-1.5B on purpose; never switch it to VibeVoice-Large. voice1 is required. Pauses: [pause] or [pause:500] in the text. Output is a .flac file.",
+  "overrides": {
+    "prompt": [
+      "2",
+      "text"
+    ],
+    "voice1": [
+      "1",
+      "audio"
+    ],
+    "seed": [
+      "2",
+      "seed"
+    ],
+    "steps": [
+      "2",
+      "diffusion_steps"
+    ],
+    "cfg_scale": [
+      "2",
+      "cfg_scale"
+    ],
+    "speed": [
+      "2",
+      "voice_speed_factor"
+    ],
+    "output_prefix": [
+      "3",
+      "filename_prefix"
+    ]
+  }
+}

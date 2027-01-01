@@ -1,0 +1,15 @@
+{
+  "name": "qwen_image_edit",
+  "description": "Qwen Image 2.1 Single Reference Conditioning (Face & Character Locking)",
+  "overrides": {
+    "image": ["501", "image"],
+    "prompt": ["502", "prompt"],
+    "negative_prompt": ["503", "prompt"],
+    "seed": ["458", "seed"],
+    "steps": ["458", "steps"],
+    "cfg": ["458", "cfg"],
+    "width": ["456", "width"],
+    "height": ["456", "height"],
+    "filename_prefix": ["9", "filename_prefix"]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "qwen_image_edit_plus",
+  "description": "Qwen Image 2.1 Multi-Reference Conditioning (Character + Scene/Prop Locking)",
+  "overrides": {
+    "image1": ["501", "image"],
+    "image2": ["502", "image"],
+    "prompt": ["503", "prompt"],
+    "negative_prompt": ["504", "prompt"],
+    "seed": ["458", "seed"],
+    "steps": ["458", "steps"],
+    "cfg": ["458", "cfg"],
+    "width": ["456", "width"],
+    "height": ["456", "height"],
+    "filename_prefix": ["9", "filename_prefix"]
+  }
+}

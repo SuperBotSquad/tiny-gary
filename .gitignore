@@ -1,0 +1,57 @@
+# --- Your settings and keys ---------------------------------------------------
+# The blank config files ship with the repo so they are there to fill in.
+# Because they are tracked, git WILL show your edits to them as changes.
+# Before you ever commit or push from your copy, run this once so git ignores
+# your edits to them:
+#
+#   git update-index --skip-worktree config/comfyui.json config/snn-studio.json config/gemini.json config/elevenlabs.json config/voice-forge.json config/tiny-gary-passphrase.txt
+#
+# Everything else that appears in config/ (anything you add) is ignored here.
+config/*
+!config/README.md
+!config/comfyui.json
+!config/snn-studio.json
+!config/gemini.json
+!config/elevenlabs.json
+!config/voice-forge.json
+!config/tiny-gary-passphrase.txt
+
+# --- Yours, not the repo's ------------------------------------------------------
+data/profile.md
+memory/*
+!memory/README.md
+feedback/*
+!feedback/README.md
+temp/*
+!temp/README.md
+projects/active/*
+!projects/active/.gitkeep
+projects/done/*
+!projects/done/.gitkeep
+
+# --- The apps' own data and installs --------------------------------------------
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.venv/
+storage/
+test-storage/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+next-env.d.ts
+start.log
+
+# --- Python, editors, operating systems -----------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

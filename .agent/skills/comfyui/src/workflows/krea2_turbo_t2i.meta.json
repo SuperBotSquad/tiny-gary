@@ -1,0 +1,18 @@
+{
+  "description": "Krea2 Turbo - 8-step text-to-image, optional style LoRA and LLM prompt refinement",
+  "vram_note": "Diffusion model + Qwen3VL-4B encoder (also used for prompt refinement) + LoRA stacked together got a 16GB card to hang on 2026-08-05. Prompt refinement and LoRA both default OFF here for that reason - turn on one at a time if you need them, and call ComfyUIClient.free_memory() before a heavy run if anything else was generated recently.",
+  "overrides": {
+    "prompt": ["30:19", "value"],
+    "seed": ["30:3", "seed"],
+    "steps": ["30:3", "steps"],
+    "aspect_ratio": ["49", "aspect_ratio"],
+    "megapixels": ["49", "megapixels"],
+    "width": ["30:5", "width"],
+    "height": ["30:5", "height"],
+    "enable_lora": ["30:23", "value"],
+    "lora_name": ["30:15", "lora_name"],
+    "lora_strength": ["30:15", "strength_model"],
+    "enable_prompt_refine": ["30:24", "value"],
+    "output_prefix": ["29", "filename_prefix"]
+  }
+}

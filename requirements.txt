@@ -1,0 +1,8 @@
+# Python packages the agent's skills need.  pip install -r requirements.txt
+requests
+httpx
+Pillow
+
+# Optional. Each one is only needed for the feature named; the agent works without it.
+# google-genai            # clip QA by a vision model (needs a Gemini key)
+# openai-whisper          # local speech check for clips, caption sidecars

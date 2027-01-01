@@ -1,0 +1,38 @@
+{
+  "name": "qwen_image_t2i",
+  "description": "Qwen Image 2.1 text-to-image, no reference (use for a subject that has no source image yet)",
+  "overrides": {
+    "prompt": [
+      "452",
+      "prompt"
+    ],
+    "negative_prompt": [
+      "452",
+      "negative_prompt"
+    ],
+    "seed": [
+      "458",
+      "seed"
+    ],
+    "steps": [
+      "458",
+      "steps"
+    ],
+    "cfg": [
+      "458",
+      "cfg"
+    ],
+    "width": [
+      "456",
+      "width"
+    ],
+    "height": [
+      "456",
+      "height"
+    ],
+    "filename_prefix": [
+      "9",
+      "filename_prefix"
+    ]
+  }
+}

@@ -1,0 +1,295 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ----------------------------------------------------------------------------
+// Hierarchical Folder Structure (Global & Project Scope)
+// ----------------------------------------------------------------------------
+
+model Folder {
+  id         String   @id @default(cuid())
+  name       String
+  parentId   String?
+  parent     Folder?  @relation("FolderToSubfolders", fields: [parentId], references: [id], onDelete: Cascade)
+  subfolders Folder[] @relation("FolderToSubfolders")
+  projectId  String?
+  project    Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  assets Asset[]
+
+  @@index([projectId])
+  @@index([parentId])
+}
+
+// ----------------------------------------------------------------------------
+// Projects & Video Deliverables (1-to-Many Container)
+// ----------------------------------------------------------------------------
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String?
+  status      String   @default("active")
+  tags        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  videos  Video[]
+  assets  Asset[]
+  folders Folder[]
+  events  NotificationEvent[]
+  comments Comment[]
+}
+
+model Video {
+  id             String   @id @default(cuid())
+  projectId      String
+  project        Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title          String
+  slug           String?
+  status         String   @default("draft")
+  aspectRatio    String   @default("16:9")
+  targetDuration Float?
+  fps            Float    @default(30.0)
+  order          Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  beats          Beat[]
+  comments       Comment[]
+  timelineTracks TimelineTrack[]
+  assemblies     AssemblyJob[]
+
+  @@index([projectId])
+}
+
+// ----------------------------------------------------------------------------
+// Asset Management (Global & Project-Specific Media Pool)
+// ----------------------------------------------------------------------------
+
+model Asset {
+  id           String   @id @default(cuid())
+  projectId    String?
+  project      Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  folderId     String?
+  folder       Folder?  @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  name         String
+  mediaType    String
+  tags         String?
+  fileUrl      String
+  proxyUrl     String?
+  thumbnailUrl String?
+  mimeType     String
+  fileSize     Int
+  duration     Float?
+  width        Int?
+  height       Int?
+  waveformJson String?
+  hash         String?
+  isArchived   Boolean  @default(false)
+  uploadedBy   String?
+  notes        String?
+  // Generation Recipe & Provenance
+  sourceType     String?   // "uploaded", "generated", "stock"
+  generatorModel String?   // "minimax-h3-i2v", "minimax-h3-ref2va", "krea2", "flux-dev", "elevenlabs"
+  prompt         String?   // Full generation prompt
+  negativePrompt String?   // Negative prompt (if any)
+  seed           String?   // Seed number for reproducibility
+  inputAssetIds  String?   // JSON array of input asset IDs: ["asset1", "asset2"]
+  paramsJson     String?   // JSON object of hyperparameters (megapixels, duration, cfg, etc.)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  takes Take[]
+  clips TimelineClip[]
+
+  @@index([projectId])
+  @@index([folderId])
+  @@index([hash])
+}
+
+// ----------------------------------------------------------------------------
+// Storyboard & Script Beats (Flow View)
+// ----------------------------------------------------------------------------
+
+model Beat {
+  id            String   @id @default(cuid())
+  videoId       String
+  video         Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  order         Int
+  title         String?
+  scriptText    String?
+  character     String?
+  duration      Float    @default(5.0)
+  status        String   @default("draft")
+  directorNotes String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  takes    Take[]
+  comments Comment[]
+
+  @@index([videoId])
+}
+
+// ----------------------------------------------------------------------------
+// The Takes Engine (Non-Destructive Versioning per Beat)
+// ----------------------------------------------------------------------------
+
+model Take {
+  id         String   @id @default(cuid())
+  beatId     String
+  beat       Beat     @relation(fields: [beatId], references: [id], onDelete: Cascade)
+  assetId    String
+  asset      Asset    @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  tag        String?
+  takeNumber Int
+  label      String?
+  isActive   Boolean  @default(false)
+  rating     String?
+  feedback   String?  // Feedback on why it won or why it needs work
+  inPoint    Float    @default(0.0)
+  outPoint   Float?
+  volumeDb   Float?   @default(0.0)
+  playPastBeat Boolean @default(false)
+  muted      Boolean  @default(false) // silence a video take's own (baked-in) audio in previews and the render
+  notes      String?
+  createdBy  String?
+  createdAt  DateTime @default(now())
+
+  @@unique([beatId, assetId, tag])
+  @@index([beatId])
+  @@index([assetId])
+}
+
+// ----------------------------------------------------------------------------
+// Multi-Track Timeline (Filmstrip NLE Engine)
+// ----------------------------------------------------------------------------
+
+model TimelineTrack {
+  id        String   @id @default(cuid())
+  videoId   String
+  video     Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  trackType String
+  name      String
+  order     Int
+  muted     Boolean  @default(false)
+  volume    Float    @default(1.0)
+  createdAt DateTime @default(now())
+
+  clips TimelineClip[]
+
+  @@index([videoId])
+}
+
+model TimelineClip {
+  id        String        @id @default(cuid())
+  trackId   String
+  track     TimelineTrack @relation(fields: [trackId], references: [id], onDelete: Cascade)
+  assetId   String
+  asset     Asset         @relation(fields: [assetId], references: [id], onDelete: Cascade)
+  name      String
+  startTime Float
+  duration  Float
+  inPoint   Float         @default(0.0)
+  outPoint  Float
+  volume    Float         @default(1.0)
+  opacity   Float         @default(1.0)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([trackId])
+  @@index([assetId])
+}
+
+// ----------------------------------------------------------------------------
+// Assembly & Rendering Pipeline
+// ----------------------------------------------------------------------------
+
+model AssemblyJob {
+  id          String    @id @default(cuid())
+  videoId     String
+  video       Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  type        String
+  status      String    @default("queued")
+  outputUrl   String?
+  posterUrl   String?
+  progress    Float     @default(0.0)
+  errorMsg    String?
+  qaJson      String?
+  requestedBy String?
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([videoId])
+}
+
+// ----------------------------------------------------------------------------
+// Collaboration, Review, Notifications & System Tags
+// ----------------------------------------------------------------------------
+
+// A comment belongs to exactly one of: a beat, a whole video, or a whole project.
+model Comment {
+  id         String   @id @default(cuid())
+  beatId     String?
+  beat       Beat?    @relation(fields: [beatId], references: [id], onDelete: Cascade)
+  videoId    String?
+  video      Video?   @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  projectId  String?
+  project    Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  authorName String
+  authorType String
+  timecode   Float?
+  content    String
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([beatId])
+  @@index([videoId])
+  @@index([projectId])
+}
+
+model NotificationEvent {
+  id          String   @id @default(cuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  videoId     String?
+  beatId      String?
+  eventType   String
+  authorName  String
+  authorType  String
+  message     String
+  payloadJson String?
+  read        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([projectId, createdAt])
+}
+
+model ConfigTag {
+  id        String   @id @default(cuid())
+  category  String
+  name      String
+  color     String?
+  createdAt DateTime @default(now())
+
+  @@unique([category, name])
+}
+
+model WebhookSubscription {
+  id        String   @id @default(cuid())
+  url       String
+  agentId   String
+  events    String?
+  secret    String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

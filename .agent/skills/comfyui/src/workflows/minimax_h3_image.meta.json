@@ -1,0 +1,15 @@
+{
+  "name": "minimax_h3_image",
+  "description": "MiniMax-H3-Image 33.1B Multi-Reference Conditioning (Consistency & Prop Locking)",
+  "overrides": {
+    "image": ["11", "image"],
+    "prompt": ["4", "prompt"],
+    "seed": ["6", "seed"],
+    "steps": ["6", "steps"],
+    "cfg": ["6", "cfg"],
+    "width": ["4", "width"],
+    "height": ["4", "height"],
+    "filename_prefix": ["8", "filename_prefix"]
+  }
+}
+

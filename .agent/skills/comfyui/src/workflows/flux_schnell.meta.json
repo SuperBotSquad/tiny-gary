@@ -1,0 +1,13 @@
+{
+  "description": "Flux.1 Schnell FP8 - fast 4-step text-to-image",
+  "overrides": {
+    "prompt": ["6", "text"],
+    "negative_prompt": ["33", "text"],
+    "seed": ["31", "seed"],
+    "steps": ["31", "steps"],
+    "width": ["27", "width"],
+    "height": ["27", "height"],
+    "batch_size": ["27", "batch_size"],
+    "output_prefix": ["9", "filename_prefix"]
+  }
+}

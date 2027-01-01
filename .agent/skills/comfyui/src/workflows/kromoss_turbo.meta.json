@@ -1,0 +1,41 @@
+{
+  "description": "Kromoss int8 (MOSS-Image) with 8-step DMD2 Turbo LoRA - fast 1024x1024 text-to-image with layout and typography rendering",
+  "overrides": {
+    "prompt": [
+      "5",
+      "text"
+    ],
+    "negative_prompt": [
+      "6",
+      "text"
+    ],
+    "seed": [
+      "8",
+      "seed"
+    ],
+    "steps": [
+      "8",
+      "steps"
+    ],
+    "cfg": [
+      "8",
+      "cfg"
+    ],
+    "width": [
+      "7",
+      "width"
+    ],
+    "height": [
+      "7",
+      "height"
+    ],
+    "batch_size": [
+      "7",
+      "batch_size"
+    ],
+    "output_prefix": [
+      "10",
+      "filename_prefix"
+    ]
+  }
+}

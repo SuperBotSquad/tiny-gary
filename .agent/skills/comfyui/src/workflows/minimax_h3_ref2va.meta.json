@@ -1,0 +1,39 @@
+{
+  "name": "minimax_h3_ref2va",
+  "description": "MiniMax H3 Ref2Video from a start image, NO voice reference: the model invents the voice (use this to create a new character's voice)",
+  "notes": "Graph proven in production. Start image is <Picture 1>. Duration in seconds; the graph converts it to a valid frame count. Default 16:9 at 0.4 MP (832x480).",
+  "overrides": {
+    "prompt": [
+      "138",
+      "value"
+    ],
+    "duration": [
+      "132",
+      "value"
+    ],
+    "seed": [
+      "129",
+      "noise_seed"
+    ],
+    "steps": [
+      "124",
+      "steps"
+    ],
+    "start_image": [
+      "137",
+      "image"
+    ],
+    "aspect_ratio": [
+      "115",
+      "aspect_ratio"
+    ],
+    "megapixels": [
+      "115",
+      "megapixels"
+    ],
+    "filename_prefix": [
+      "92",
+      "filename_prefix"
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+# Line endings: store and check out LF everywhere, so Windows and other machines/editors agree and
+# diffs never show whole-file changes that are really just CRLF vs LF.
+* text=auto eol=lf
+
+# Windows batch/script files must keep CRLF to run correctly
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files: never convert or diff as text
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.bmp binary
+*.tif binary
+*.tiff binary
+*.ico binary
+*.psd binary
+# Documents
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+# Archives
+*.zip binary
+*.7z binary
+*.gz binary
+*.tar binary
+# Fonts
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+# Audio / video
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.flac binary
+*.m4a binary
+*.mp4 binary
+*.webm binary
+*.mov binary
+# Models / databases
+*.safetensors binary
+*.ckpt binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
