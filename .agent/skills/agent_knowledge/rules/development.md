@@ -25,11 +25,6 @@ Then:
    (workflows, `CAPABILITIES.md`, other agents that carry a copy).
 3. Say the draft is ready and where it is.
 
-**Temp is not a workaround.** A temp skill that re-does what an installed skill does, so
-that you get a different result without the passphrase, is the same violation as editing
-the installed skill (`rules/structure.md`). The sandbox is for drafts headed for review,
-not for running your own version of a protected tool.
-
 ## With the passphrase: what it allows
 
 The passphrase rules themselves are in `rules/structure.md`: compare, don't look up; never

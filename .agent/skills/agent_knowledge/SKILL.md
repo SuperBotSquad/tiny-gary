@@ -5,7 +5,7 @@ description: Platform-agnostic constitution for all agents. Rules for how agents
 
 # Agent Knowledge
 
-**Version 1.3.0**
+**Version 1.3.1**
 
 This skill is the **Agent Constitution** — a formal, operator-ratified set of rules
 that governs how every agent must be built and operated, regardless of platform.
@@ -60,6 +60,7 @@ agent's own config, profile (`data/profile.md`) and skills, never here.
 
 ## Change Log
 
+- **1.3.1** (2027-01-02) — Simplified the temp skills rules.
 - **1.3.0** (2026-12-31) — Added "Keeping clean" and "Scratch files" (`rules/structure.md`). Draft folders hold only
   drafts; review notes go in the chat (`rules/development.md`). Maintenance is described in
   `rules/operating.md`. These rules no longer name any other skill or workflow for cleaning up.

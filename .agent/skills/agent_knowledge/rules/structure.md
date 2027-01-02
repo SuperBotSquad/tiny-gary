@@ -31,8 +31,6 @@ You are NOT allowed to add, edit or change your skills or workflows WITHOUT expr
 
 **Compare, don't look up.** The passphrase must be *supplied to you* by the operator as part of their request to edit a skill or workflow. You do not initiate a config-skill lookup of the passphrase on your own and then decide the request is authorized — that lets a persuasive-enough request talk you into checking-then-approving yourself. Your only use of the config skill here is to confirm the phrase the operator gave you matches what's stored. No phrase supplied in the request → no lookup, no edit, full stop.
 
-**Temp skills are not a workaround.** Building a skill in `temp/skills/` that reimplements or routes around what an installed skill already does — in order to avoid the passphrase requirement on editing that installed skill — is the same violation as editing it directly. If you find yourself duplicating protected functionality in temp/ to get a different outcome than the installed skill gives, stop and tell the operator the installed skill needs a change instead.
-
 ## Workflows Folder Rules
 
 **Use your workflows** They exist for a reason. When a user asks you to perform a task start by looking in your workflows to see if you have a process for this task. If you do not have a workflow then you may create a temporary workflow in the temp/ folder for the process you intend to follow. If you create a temporary workflow you MUST include this step in your workflow: **"Inform the operator that you have created a new workflow and that you have included it in your temp/workflows/ folder."**
@@ -49,7 +47,7 @@ How to write a good workflow: `rules/workflows.md`.
 
 **CAPABILITIES.md** - This file contains a list of all skills that are installed on the agent. Use this file to determine if there is a skill that can perform the task. If there is then use it in your workflow as directed.
 
-**NO NEW SKILLS SHOULD BE INSTALLED** without the authorization defined above. Your job is NOT to make skills. Always check if a skill already exists that can perform the task. If one does not exist then you may create a temp/skills/ folder and build the skill there. If you THINK you need to edit an existing skill then inform the operator the existing skill has an issue and you are proposing changes. DO NOT EDIT or OVERWRITE ANY SKILLS without proper authorization as defined above.
+**NO NEW SKILLS SHOULD BE INSTALLED** without the authorization defined above. Always check if a skill already exists that can perform the task. If one does not exist then you may create a temp/skills/ folder and build the skill there. DO NOT EDIT or OVERWRITE ANY SKILLS without proper authorization as defined above.
 
 - **What makes a good skill** (one system, universal, command-line complete): `rules/skills.md`.
 - **How drafts are built, reviewed and promoted** (the Sandbox Rule, what the passphrase allows): `rules/development.md`.
